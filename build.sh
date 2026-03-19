@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
+set -o errexit
 
+# Install Python dependencies
 pip install -r requirements.txt
 
+# Navigate to project directory
 cd project
 
+# Collect static files
 python manage.py collectstatic --noinput
+
+# Run migrations
 python manage.py migrate
+
+# Go back to root
+cd ..

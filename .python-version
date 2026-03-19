@@ -1,0 +1,7 @@
+# Render Deployment Configuration
+# 
+# This file must be in the root directory for Render's build system
+# It specifies the Python version for deployment
+
+# Using Python 3.11 for compatibility with your dependencies
+

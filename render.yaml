@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: employee-app-api
+    runtime: python
+    pythonVersion: 3.11
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn project.wsgi:application
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        database:
+          name: employee_db
+      - key: PYTHON_VERSION
+        value: "3.11"
+
+databases:
+  - name: employee_db
+    databaseName: employee_db
+    plan: free
